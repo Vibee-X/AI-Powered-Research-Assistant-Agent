@@ -1,0 +1,341 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResearchAI</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#fff;color:#1f2328;font-size:15px;line-height:1.6;min-height:100vh}
+nav{background:#fff;border-bottom:1px solid #e5e7eb;padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.brand{font-weight:700;font-size:18px;color:#3b82d4}
+.nbtn{background:#3b82d4;color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+.hero{background:#f7f8fa;border-bottom:1px solid #e5e7eb;padding:60px 24px 52px;text-align:center}
+.badge{display:inline-block;background:#eef4ff;color:#3b82d4;border:1px solid #c8dcf7;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;margin-bottom:18px;text-transform:uppercase;letter-spacing:.5px}
+h1{font-size:40px;font-weight:800;line-height:1.2;max-width:640px;margin:0 auto 14px}
+h1 span{color:#3b82d4}
+.hero-sub{color:#57606a;font-size:16px;max-width:480px;margin:0 auto 32px}
+.search-wrap{max-width:640px;margin:0 auto;position:relative}
+.search-input{width:100%;padding:15px 145px 15px 20px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;color:#1f2328;background:#fff;outline:none;font-family:inherit}
+.search-input:focus{border-color:#3b82d4}
+.search-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#3b82d4;color:#fff;border:none;padding:10px 20px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:5px 14px;font-size:12px;color:#57606a;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#3b82d4;color:#3b82d4}
+.main{max-width:1060px;margin:0 auto;padding:44px 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.stat{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;padding:20px 22px}
+.stat .lbl{font-size:11px;color:#57606a;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.stat .val{font-size:28px;font-weight:800;color:#1f2328}
+.stat .sub{font-size:12px;color:#2da44e;font-weight:500;margin-top:2px}
+.agent-panel{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;padding:24px;margin-bottom:44px;display:none}
+.agent-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.adot{width:10px;height:10px;background:#2da44e;border-radius:50%}
+.atitle{font-weight:700;font-size:15px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:12px;font-size:13px;color:#57606a}
+.sicon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;background:#e5e7eb;color:#57606a}
+.step.done .sicon{background:#e6f7ec;color:#2da44e}
+.step.active .sicon{background:#eef4ff;color:#3b82d4}
+.step.done{color:#1f2328}
+.step.active{color:#3b82d4;font-weight:600}
+.slabel{flex:1}
+.stime{font-size:11px;color:#57606a}
+.prog-wrap{margin-top:18px}
+.prog-labels{display:flex;justify-content:space-between;font-size:12px;color:#57606a;margin-bottom:6px}
+.prog-bar{height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:#3b82d4;border-radius:4px;width:0%;transition:width .5s ease}
+.results-section{display:none;margin-bottom:44px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sec-title{font-size:18px;font-weight:700}
+.result-item{border:1px solid #e5e7eb;border-radius:10px;padding:20px 22px;margin-bottom:12px;background:#fff;display:flex;gap:18px;align-items:flex-start}
+.rank{min-width:28px;height:28px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#57606a;flex-shrink:0;margin-top:2px}
+.rbody{flex:1}
+.rsource{font-size:12px;color:#3b82d4;font-weight:600;margin-bottom:4px}
+.rtitle{font-size:15px;font-weight:700;margin-bottom:6px}
+.rsnippet{font-size:13px;color:#57606a}
+.rtags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:4px;padding:2px 8px;font-size:11px;color:#57606a}
+.rscore{text-align:right;min-width:52px;flex-shrink:0}
+.score-num{font-size:12px;color:#57606a;font-weight:700}
+.score-bar{width:52px;height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin-top:4px}
+.score-fill{height:100%;background:#3b82d4;border-radius:3px}
+.topics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px}
+.tcard{border:1px solid #e5e7eb;border-radius:10px;padding:22px;cursor:pointer;background:#fff;border-top:3px solid #3b82d4}
+.tcard:nth-child(2){border-top-color:#7c5cd8}
+.tcard:nth-child(3){border-top-color:#2da44e}
+.tcard:nth-child(4){border-top-color:#e67e22}
+.tcard:nth-child(5){border-top-color:#0ea5a0}
+.tcard:nth-child(6){border-top-color:#d94f3f}
+.tcard:hover{box-shadow:0 2px 12px rgba(59,130,212,.12)}
+.ticon{font-size:28px;margin-bottom:12px}
+.tcard h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.tcard p{font-size:13px;color:#57606a;margin-bottom:12px}
+.tmeta{font-size:12px;color:#57606a}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.pulsing{animation:pulse 1.4s ease-in-out infinite}
+footer{border-top:1px solid #e5e7eb;text-align:center;padding:20px;font-size:12px;color:#57606a}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.topics-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">🔍 ResearchAI</div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="downloadBtn" class="nbtn" style="background:#2da44e;">⇓ Download HTML</button>
+    <button class="nbtn">+ New Research</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">● AI-Powered Research Agent</div>
+  <h1>Discover Insights with <span>Intelligent</span> Research</h1>
+  <p class="hero-sub">Ask any question. Our AI agent searches, synthesises, and delivers structured findings in seconds.</p>
+  <div class="search-wrap">
+    <input class="search-input" id="qInput" type="text" placeholder="e.g. What are the latest advances in quantum computing?">
+    <button class="search-btn" id="searchBtn">🔍 Research</button>
+  </div>
+  <div class="chips">
+    <button class="chip" data-q="Climate change and renewable energy">🌿 Climate Change</button>
+    <button class="chip" data-q="Large language models and AI research">🤖 AI &amp; LLMs</button>
+    <button class="chip" data-q="CRISPR gene editing breakthroughs">🧬 Gene Editing</button>
+    <button class="chip" data-q="Quantum computing applications">⚛️ Quantum Computing</button>
+    <button class="chip" data-q="Space exploration missions 2024">🚀 Space</button>
+  </div>
+</section>
+
+<main class="main">
+  <div class="stats">
+    <div class="stat"><div class="lbl">Research Sessions</div><div class="val">3,847</div><div class="sub">+12% this week</div></div>
+    <div class="stat"><div class="lbl">Sources Indexed</div><div class="val">128,400</div><div class="sub">+2.4k today</div></div>
+    <div class="stat"><div class="lbl">Topics Tracked</div><div class="val">246</div><div class="sub">Across 14 domains</div></div>
+    <div class="stat"><div class="lbl">Avg Response Time</div><div class="val">2.4s</div><div class="sub">Real-time synthesis</div></div>
+  </div>
+
+  <div class="agent-panel" id="agentPanel">
+    <div class="agent-head">
+      <div class="adot pulsing" id="aDot"></div>
+      <div class="atitle" id="aTitle">Agent Running...</div>
+    </div>
+    <div class="steps" id="stepsList"></div>
+    <div class="prog-wrap">
+      <div class="prog-labels"><span id="progLabel">Initialising...</span><span id="progPct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+
+  <div class="results-section" id="resultsSection">
+    <div class="sec-head">
+      <div class="sec-title" id="resultsTitle">Results</div>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+
+  <div>
+    <div class="sec-head" style="margin-bottom:18px"><div class="sec-title">Popular Research Topics</div></div>
+    <div class="topics-grid">
+      <div class="tcard" data-q="Artificial intelligence and machine learning trends 2024">
+        <div class="ticon">🤖</div><h3>Artificial Intelligence</h3>
+        <p>Breakthroughs in machine learning, LLMs, and autonomous systems.</p>
+        <div class="tmeta">2,341 papers · Updated today</div>
+      </div>
+      <div class="tcard" data-q="Biotechnology and genomics research advances">
+        <div class="ticon">🧬</div><h3>Biotechnology</h3>
+        <p>Genomics, CRISPR, synthetic biology and next-gen therapeutics.</p>
+        <div class="tmeta">1,890 papers · Updated 2h ago</div>
+      </div>
+      <div class="tcard" data-q="Climate science and environmental sustainability">
+        <div class="ticon">🌿</div><h3>Climate Science</h3>
+        <p>Carbon capture, sustainability modelling, and climate data.</p>
+        <div class="tmeta">3,120 papers · Updated 1h ago</div>
+      </div>
+      <div class="tcard" data-q="Quantum physics and quantum computing hardware">
+        <div class="ticon">⚛️</div><h3>Quantum Physics</h3>
+        <p>Quantum computing hardware, error correction, and qubit design.</p>
+        <div class="tmeta">987 papers · Updated 4h ago</div>
+      </div>
+      <div class="tcard" data-q="Neuroscience and brain-computer interface research">
+        <div class="ticon">🧠</div><h3>Neuroscience</h3>
+        <p>Brain-computer interfaces, neural mapping, and cognitive science.</p>
+        <div class="tmeta">1,540 papers · Updated 3h ago</div>
+      </div>
+      <div class="tcard" data-q="Space exploration Mars missions and astronomy discoveries">
+        <div class="ticon">🚀</div><h3>Space Exploration</h3>
+        <p>Mars missions, exoplanet discoveries, and deep space data.</p>
+        <div class="tmeta">2,060 papers · Updated today</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Made with IBM Bob</footer>
+
+<script>
+var STEPS = [
+  {label: "Query understanding & intent parsing", time: "0.2s"},
+  {label: "Semantic search across indexed databases", time: "0.8s"},
+  {label: "Cross-referencing & source validation", time: "0.6s"},
+  {label: "Evidence ranking & relevance scoring", time: "0.4s"},
+  {label: "Synthesis and summary generation", time: "0.5s"}
+];
+
+var RESULTS = [
+  {source:"Nature - Peer-reviewed", title:"Advances in Neural Information Processing Systems", snippet:"A comprehensive overview of state-of-the-art neural architectures, training methodologies, and real-world deployment strategies for large-scale models.", tags:["neural networks","deep learning","NLP"], score:96},
+  {source:"arXiv - Preprint", title:"Scaling Laws for Next-Generation Foundation Models", snippet:"Empirical analysis of how model capabilities scale with parameter count, dataset size, and compute budget across diverse benchmarks.", tags:["scaling","LLM","compute"], score:91},
+  {source:"Science Direct - Journal", title:"Multi-Modal Reasoning in Transformer Architectures", snippet:"Investigation of cross-modal attention mechanisms that enable language models to reason over text, images, and structured data simultaneously.", tags:["multimodal","transformer","reasoning"], score:87},
+  {source:"IEEE Xplore - Conference", title:"Efficient Fine-Tuning Strategies for Domain Adaptation", snippet:"Comparative study of PEFT methods including LoRA, prefix-tuning, and adapter layers across scientific and technical domains.", tags:["fine-tuning","LoRA","domain adaptation"], score:83},
+  {source:"ACM Digital Library - Survey", title:"Benchmarking Evaluation Frameworks for AI Research Agents", snippet:"Systematic review of 42 evaluation frameworks analysing coverage, bias, and reproducibility across academic and industrial benchmarks.", tags:["evaluation","benchmarks","survey"], score:79}
+];
+
+function runResearch(query) {
+  query = query ? query.trim() : "";
+  if (!query) { alert("Please enter a research topic!"); return; }
+
+  var qInput    = document.getElementById("qInput");
+  var panel     = document.getElementById("agentPanel");
+  var rSec      = document.getElementById("resultsSection");
+  var sList     = document.getElementById("stepsList");
+  var fill      = document.getElementById("progFill");
+  var lbl       = document.getElementById("progLabel");
+  var pct       = document.getElementById("progPct");
+  var dot       = document.getElementById("aDot");
+  var aTitle    = document.getElementById("aTitle");
+  var rList     = document.getElementById("resultsList");
+  var rTitle    = document.getElementById("resultsTitle");
+
+  qInput.value  = query;
+  panel.style.display  = "block";
+  rSec.style.display   = "none";
+  sList.innerHTML      = "";
+  rList.innerHTML      = "";
+  fill.style.transition = "none";
+  fill.style.width     = "0%";
+  dot.classList.add("pulsing");
+  aTitle.textContent   = "Researching: " + (query.length > 50 ? query.slice(0,50) + "..." : query);
+
+  panel.scrollIntoView({behavior:"smooth", block:"start"});
+
+  for (var i = 0; i < STEPS.length; i++) {
+    var d = document.createElement("div");
+    d.className = "step pending";
+    d.id = "st" + i;
+    d.innerHTML = "<div class='sicon' id='si" + i + "'>-</div>"
+      + "<span class='slabel'>" + STEPS[i].label + "</span>"
+      + "<span class='stime' id='stm" + i + "'></span>";
+    sList.appendChild(d);
+  }
+
+  var delays = [300, 900, 1600, 2300, 3000];
+
+  for (var j = 0; j < STEPS.length; j++) {
+    (function(idx) {
+      setTimeout(function() {
+        if (idx > 0) {
+          var prev = document.getElementById("st" + (idx - 1));
+          var prevIcon = document.getElementById("si" + (idx - 1));
+          var prevTime = document.getElementById("stm" + (idx - 1));
+          if (prev) prev.className = "step done";
+          if (prevIcon) prevIcon.textContent = "✓";
+          if (prevTime) prevTime.textContent = STEPS[idx - 1].time;
+        }
+        var cur = document.getElementById("st" + idx);
+        var curIcon = document.getElementById("si" + idx);
+        if (cur) cur.className = "step active";
+        if (curIcon) curIcon.textContent = "→";
+        lbl.textContent = STEPS[idx].label;
+        var p = Math.round(((idx + 1) / STEPS.length) * 100);
+        pct.textContent = p + "%";
+        fill.style.transition = "width .5s ease";
+        fill.style.width = p + "%";
+
+        if (idx === STEPS.length - 1) {
+          setTimeout(function() {
+            if (cur) cur.className = "step done";
+            if (curIcon) curIcon.textContent = "✓";
+            var lt = document.getElementById("stm" + idx);
+            if (lt) lt.textContent = STEPS[idx].time;
+            fill.style.width = "100%";
+            pct.textContent = "100%";
+            lbl.textContent = "Research complete!";
+            dot.classList.remove("pulsing");
+            aTitle.textContent = "Research Complete ✓";
+            showResults(query, rSec, rList, rTitle);
+          }, 600);
+        }
+      }, delays[idx]);
+    })(j);
+  }
+}
+
+function showResults(query, rSec, rList, rTitle) {
+  rTitle.textContent = "Top Results for: " + (query.length > 45 ? query.slice(0,45) + "..." : query);
+  rSec.style.display = "block";
+  for (var i = 0; i < RESULTS.length; i++) {
+    (function(idx) {
+      setTimeout(function() {
+        var r = RESULTS[idx];
+        var tagsHtml = "";
+        for (var t = 0; t < r.tags.length; t++) {
+          tagsHtml += "<span class='tag'>" + r.tags[t] + "</span>";
+        }
+        var div = document.createElement("div");
+        div.className = "result-item";
+        div.innerHTML =
+          "<div class='rank'>" + (idx + 1) + "</div>"
+          + "<div class='rbody'>"
+            + "<div class='rsource'>" + r.source + "</div>"
+            + "<div class='rtitle'>" + r.title + "</div>"
+            + "<div class='rsnippet'>" + r.snippet + "</div>"
+            + "<div class='rtags'>" + tagsHtml + "</div>"
+          + "</div>"
+          + "<div class='rscore'>"
+            + "<div class='score-num'>" + r.score + "%</div>"
+            + "<div class='score-bar'><div class='score-fill' style='width:" + r.score + "%'></div></div>"
+          + "</div>";
+        rList.appendChild(div);
+      }, idx * 150);
+    })(i);
+  }
+}
+
+// Search button
+document.getElementById("searchBtn").addEventListener("click", function() {
+  runResearch(document.getElementById("qInput").value);
+});
+
+// Enter key
+document.getElementById("qInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") runResearch(this.value);
+});
+
+// Chips
+var chips = document.querySelectorAll(".chip");
+for (var c = 0; c < chips.length; c++) {
+  chips[c].addEventListener("click", function() {
+    runResearch(this.getAttribute("data-q"));
+  });
+}
+
+// Topic cards
+var cards = document.querySelectorAll(".tcard");
+for (var k = 0; k < cards.length; k++) {
+  cards[k].addEventListener("click", function() {
+    runResearch(this.getAttribute("data-q"));
+  });
+}
+// Download button
+document.getElementById("downloadBtn").addEventListener("click", function() {
+  var html = document.documentElement.outerHTML;
+  var blob = new Blob([html], {type: "text/html"});
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement("a");
+  a.href     = url;
+  a.download = "research-agent.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+
+
+</body></html>
